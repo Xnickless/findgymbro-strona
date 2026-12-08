@@ -531,6 +531,78 @@ async function wczytajModeracje() {
   return `<div class="grupa" id="grupa-moderacji"><h2>${naglowek}</h2>${czolo}${ogon}</div>`;
 }
 
+/* ——————————————————————————————————————————————————————————————
+   Siłownie dodane przez użytkowników. Autor widzi swoją od razu, inni
+   dopiero po zatwierdzeniu tutaj. Odrzucenie usuwa obiekt razem
+   z ogłoszeniami autora z tej siłowni.
+   —————————————————————————————————————————————————————————————— */
+
+function silownia(g) {
+  const gdzie = [g.adres, g.miasto].filter(Boolean).map(esc).join(', ') || 'bez adresu';
+  const sasiad = g.najblizsza
+    ? `Najbliższa istniejąca: <b>${esc(g.najblizsza)}</b> (${g.najblizsza_m} m)`
+    : 'Brak innych siłowni w promieniu ~2 km';
+  const seria = g.ile_czeka_od_osoby > 1
+    ? ` · <span class="recydywa">${g.ile_czeka_od_osoby} czekające od tej osoby</span>` : '';
+  const wsp = `${g.lat},${g.lng}`;
+  return `<div class="sprawa" data-silownia-id="${esc(g.id)}" data-nazwa="${esc(g.nazwa)}">
+    <div class="naglowek">
+      <span class="powod">${esc(g.nazwa)}</span>
+      <span class="kiedy">${kiedy(g.dodano)}</span>
+    </div>
+    <p class="meta">${gdzie} · dodał(a): <b>${esc(g.kto)}</b>${seria}</p>
+    <p class="meta">${sasiad}</p>
+    <p class="kontekst">Sprawdź na mapie:
+      <a href="https://www.google.com/maps/search/?api=1&query=${wsp}" target="_blank" rel="noopener">Google (satelita, opinie)</a> ·
+      <a href="https://www.openstreetmap.org/?mlat=${g.lat}&mlon=${g.lng}#map=18/${g.lat}/${g.lng}" target="_blank" rel="noopener">OpenStreetMap</a></p>
+    <div class="decyzja">
+      <button class="odrzuc" data-silownia="zatwierdz">Zatwierdź</button>
+      <button class="zbanuj" data-silownia="odrzuc">Odrzuć i usuń</button>
+    </div>
+    <p class="odzew" hidden></p>
+  </div>`;
+}
+
+async function wczytajSilownie() {
+  const { data, error } = await supabase.rpc('silownie_do_sprawdzenia');
+  if (error) {
+    return `<div class="grupa"><h2>Siłownie do sprawdzenia</h2>
+      <div class="komunikat"><h2>Nie udało się wczytać siłowni</h2><p>${esc(error.message)}</p></div></div>`;
+  }
+  const lista = data ?? [];
+  // Pusta kolejka nie zajmuje miejsca — push i tak powie, gdy coś przyjdzie.
+  if (!lista.length) return '';
+  return `<div class="grupa"><h2>Siłownie do sprawdzenia — ${lista.length}</h2>
+    ${lista.map(silownia).join('')}</div>`;
+}
+
+async function decyzjaSilownia(przycisk) {
+  const karta = przycisk.closest('.sprawa');
+  const odzew = karta.querySelector('.odzew');
+  const zatwierdz = przycisk.dataset.silownia === 'zatwierdz';
+
+  if (!zatwierdz && !confirm(
+    `Odrzucić „${karta.dataset.nazwa}"?\n\n` +
+    'Siłownia zostanie usunięta razem z ogłoszeniami autora z tego miejsca. Tego nie da się cofnąć.'
+  )) return;
+
+  karta.querySelectorAll('button').forEach((b) => (b.disabled = true));
+  const { data, error } = await supabase.rpc(
+    zatwierdz ? 'silownia_zatwierdz' : 'silownia_odrzuc',
+    { p_id: karta.dataset.silowniaId }
+  );
+  odzew.hidden = false;
+  if (error) {
+    karta.querySelectorAll('button').forEach((b) => (b.disabled = false));
+    odzew.textContent = error.message;
+    odzew.className = 'odzew zle';
+    return;
+  }
+  odzew.textContent = data ?? 'Gotowe.';
+  odzew.className = 'odzew dobrze';
+  setTimeout(wczytaj, 900);
+}
+
 /** Obsługa obu przycisków decyzji. Po sukcesie przeładowujemy cały panel,
     bo blokada zmienia też statystyki i listę kont. */
 async function decyzja(przycisk) {
@@ -581,11 +653,12 @@ async function wczytaj() {
   try {
     // Moderacja idzie prosto do bazy, statystyki przez funkcję brzegową.
     // Równolegle, bo to dwie niezależne podróże.
-    const [odp, moderacja] = await Promise.all([
+    const [odp, moderacja, silownie] = await Promise.all([
       fetch(`${ADRES_PROJEKTU}/functions/v1/statystyki`, {
         headers: { Authorization: `Bearer ${session.access_token}` },
       }),
       wczytajModeracje(),
+      wczytajSilownie(),
     ]);
 
     if (odp.status === 401) { await supabase.auth.signOut(); return pokazBrame('Sesja wygasła. Zaloguj się ponownie.'); }
@@ -606,7 +679,7 @@ async function wczytaj() {
     const hist = dane.historia ?? [];
     const wczoraj = hist.length >= 2 ? hist[hist.length - 2].miary : null;
 
-    let html = moderacja;
+    let html = moderacja + silownie;
     const wyl = wyliczone(m);
     if (wyl.length) html += `<div class="grupa"><h2>Wskaźniki</h2><div class="kafle">${wyl.join('')}</div></div>`;
 
@@ -711,6 +784,11 @@ formularz.addEventListener('submit', async (e) => {
 tresc.addEventListener('click', (e) => {
   const przycisk = e.target.closest('[data-akcja]');
   if (przycisk) decyzja(przycisk);
+});
+
+tresc.addEventListener('click', (e) => {
+  const przycisk = e.target.closest('[data-silownia]');
+  if (przycisk) decyzjaSilownia(przycisk);
 });
 
 // Filtr kont przerysowuje samą tabelę, bez ponownego pytania serwera.
