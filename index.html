@@ -3,560 +3,231 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Find GymBro łączy ludzi, którzy trenują na tej samej siłowni w tych samych godzinach. Wystawiasz ogłoszenie, ktoś się zgłasza, trenujecie razem. Za darmo i bez reklam.">
+<meta name="description" content="Find GymBro łączy ludzi, którzy trenują na tej samej siłowni o tych samych porach. Za darmo i bez reklam.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0B0D10">
+<meta name="theme-color" content="#101214">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://findgymbro.pl/">
-<meta property="og:title" content="Find GymBro. Znajdź partnera na siłownię">
-<meta property="og:description" content="Ta sama sala, te same godziny. Wystawiasz ogłoszenie, ktoś się zgłasza, trenujecie razem. Za darmo i bez reklam.">
+<meta property="og:title" content="Find GymBro. Partner na trening z twojej siłowni">
+<meta property="og:description" content="Wystawiasz ogłoszenie z godziną i tym, co trenujesz. Ktoś z tej samej siłowni się zgłasza. Za darmo i bez reklam.">
 <meta property="og:url" content="https://findgymbro.pl/">
 <meta property="og:image" content="https://findgymbro.pl/img/ikona.png">
-<title>Find GymBro. Znajdź partnera na siłownię</title>
+<title>Find GymBro. Partner na trening z twojej siłowni</title>
 <style>
-  /* Ta sama ciemna paleta i akcent co w aplikacji. Strona ma być czytelna
-     przede wszystkim na telefonie: jedna kolumna, duże odstępy, zero
-     skryptów i animacji. FAQ działa na zwykłym <details>. */
+  /* Ciemna jak aplikacja, ale bez ozdobników. Jedyny mocny
+     element to samo ogłoszenie na otwarcie: godzina treningu duża i lekka.
+     Reszta strony to spokojna siatka: tytuł sekcji po lewej, treść po prawej. */
   :root {
-    --ground:  #0B0D10;
-    --raised:  #14181D;
-    --raised-2:#1A1F25;
-    --rule:    #262D36;
-    --ink:     #F2F5F7;
-    --ink-2:   #9AA6B2;
-    --ink-3:   #78838F; /* nie ciemniej: na --ground musi trzymać kontrast WCAG AA (4.5:1) */
-    --accent:  #22C58B;
-    --accent-hi: #7CF5C9;
-    --accent-bg: rgba(34,197,139,.12);
+    --tlo:    #101214;
+    --tlo-2:  #181B1E;
+    --tusz:   #ECEFF1;
+    --szary:  #97A1AB;
+    --linia:  #262A2F;
+    --zielen: #2BC48A;
+    --sans: -apple-system, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif;
+    --display: -apple-system, "SF Pro Display", "Segoe UI", Roboto, system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
-  body {
-    margin: 0; background: var(--ground); color: var(--ink);
-    font-family: ui-sans-serif, -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
-    font-size: 17px; line-height: 1.7;
-    -webkit-text-size-adjust: 100%;
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: var(--tlo); color: var(--tusz); font: 17px/1.65 var(--sans); -webkit-text-size-adjust: 100%; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1.25rem, 5vw, 2.5rem); }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--zielen); outline-offset: 3px; }
+  img { display: block; max-width: 100%; height: auto; }
+  p { margin: 0; }
+  h2 { font: 600 clamp(1.5rem, 3vw, 1.9rem)/1.2 var(--display); letter-spacing: -.015em; margin: 0; }
+
+  .gora { display: flex; align-items: center; gap: 2rem; padding: 1.4rem 0; }
+  .marka { display: flex; align-items: center; gap: .6rem; font-weight: 600; text-decoration: none; }
+  .marka img { width: 30px; height: 30px; border-radius: 7px; }
+  .gora nav { display: none; gap: 1.6rem; font-size: .94rem; }
+  .gora nav a { text-decoration: none; color: var(--szary); }
+  .gora nav a:hover { color: var(--tusz); }
+  @media (min-width: 760px) { .gora nav { display: flex; } }
+  .gora .odstep { flex: 1; }
+
+  .btn { display: inline-block; background: var(--zielen); color: #062015; text-decoration: none; font-weight: 600; font-size: .98rem; padding: .85rem 1.45rem; border-radius: 12px; }
+  .btn:hover { background: #5FDDAE; }
+  .btn.maly { font-size: .9rem; padding: .55rem 1rem; border-radius: 10px; }
+
+  /* Otwarcie: ogłoszenie jako typografia */
+  .otwarcie { padding: clamp(3rem, 9vw, 6.5rem) 0 clamp(3.5rem, 8vw, 6rem); border-bottom: 1px solid var(--linia); }
+  .ogl-gdzie { color: var(--szary); font-size: clamp(1rem, 2vw, 1.15rem); }
+  .ogl-czas {
+    font: 200 clamp(2.8rem, 14vw, 10.5rem)/.95 var(--display);
+    letter-spacing: -.045em; font-variant-numeric: tabular-nums;
+    margin: .6rem 0 1.4rem; white-space: nowrap;
   }
-  .wrap { max-width: 64rem; margin: 0 auto; padding: 0 clamp(1.1rem, 4vw, 2rem); }
-  img { max-width: 100%; }
+  .ogl-co { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.4rem; }
+  .ogl-co span { border: 1px solid var(--linia); border-radius: 999px; padding: .2rem .85rem; font-size: .92rem; color: var(--tusz); }
+  .ogl-kto { color: var(--szary); max-width: 34rem; font-size: 1.05rem; }
+  .ogl-kto b { color: var(--tusz); font-weight: 600; }
 
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { color: var(--accent-hi); text-decoration: underline; text-underline-offset: 3px; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .pod-otwarciem { display: grid; gap: 2rem; align-items: end; margin-top: clamp(3rem, 7vw, 5rem); }
+  @media (min-width: 860px) { .pod-otwarciem { grid-template-columns: 1fr auto; } }
+  .pod-otwarciem h1 { font: 600 clamp(1.6rem, 3.6vw, 2.4rem)/1.18 var(--display); letter-spacing: -.02em; margin: 0 0 .8rem; max-width: 34rem; }
+  .pod-otwarciem p { color: var(--szary); max-width: 34rem; }
+  .akcje { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; }
+  .akcje .uwaga { color: var(--szary); font-size: .92rem; }
 
-  /* ——— Nagłówek przyklejony ——— */
-  .top {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(11,13,16,.88);
-    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--rule);
-  }
-  .top .wrap { display: flex; align-items: center; gap: 1.4rem; height: 3.9rem; }
-  .marka { display: flex; align-items: center; gap: .65rem; color: var(--ink); font-weight: 700; letter-spacing: -.01em; }
-  .marka:hover { color: var(--ink); text-decoration: none; }
-  .marka img { width: 32px; height: 32px; border-radius: 8px; }
-  .top nav { display: none; gap: 1.3rem; font-size: .93rem; }
-  .top nav a { color: var(--ink-2); }
-  .top nav a:hover { color: var(--ink); text-decoration: none; }
-  @media (min-width: 820px) { .top nav { display: flex; } }
-  .top .spacer { flex: 1; }
+  /* Sekcje: tytuł po lewej, treść po prawej */
+  .sekcja { display: grid; gap: 1.6rem 4rem; padding: clamp(3.5rem, 8vw, 6rem) 0; border-bottom: 1px solid var(--linia); }
+  @media (min-width: 860px) { .sekcja { grid-template-columns: 17rem 1fr; } }
+  .sekcja > header p { color: var(--szary); margin-top: .7rem; font-size: .98rem; }
 
-  .przycisk {
-    display: inline-flex; align-items: center; gap: .5rem;
-    background: var(--accent); color: #06130D;
-    font-weight: 650; font-size: .95rem; line-height: 1.2;
-    padding: .7rem 1.2rem; border-radius: 11px;
-  }
-  .przycisk:hover { background: var(--accent-hi); color: #06130D; text-decoration: none; }
-  .przycisk.maly { padding: .5rem .95rem; font-size: .88rem; }
+  .zrzuty { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.7rem, 2vw, 1.4rem); }
+  .zrzuty figure { margin: 0; }
+  .zrzuty img { border-radius: clamp(12px, 2vw, 20px); border: 1px solid var(--linia); }
+  .zrzuty figcaption { margin-top: .9rem; font-size: .95rem; }
+  .zrzuty figcaption span { display: block; color: var(--szary); font-size: .9rem; }
+  @media (max-width: 640px) { .zrzuty figcaption span { display: none; } }
 
-  /* ——— Sklepy ——— */
-  .sklepy { display: flex; flex-wrap: wrap; gap: .75rem; }
-  .sklep {
-    display: inline-flex; align-items: center; gap: .75rem;
-    flex: 1 1 13.5rem; max-width: 17rem; padding: .7rem 1.15rem .7rem 1rem;
-    border-radius: 13px; border: 1px solid var(--rule);
-    background: var(--raised); color: var(--ink);
-  }
-  .sklep:hover { border-color: var(--accent); color: var(--ink); text-decoration: none; }
-  .sklep svg { width: 26px; height: 26px; flex: none; }
-  .sklep small { display: block; font-size: .74rem; color: var(--ink-2); line-height: 1.2; }
-  .sklep b { display: block; font-size: 1.05rem; line-height: 1.25; font-weight: 650; }
-  .sklep.glowny { background: var(--accent); border-color: var(--accent); color: #06130D; }
-  .sklep.glowny small { color: #0E3B29; }
-  .sklep.glowny:hover { background: var(--accent-hi); color: #06130D; }
-  .sklep.wkrotce { cursor: default; }
-  .sklep.wkrotce:hover { border-color: var(--rule); }
-  .sklep .znaczek {
-    margin-left: auto; padding: .1rem .5rem; border-radius: 99px;
-    background: var(--accent-bg); color: var(--accent);
-    font-size: .72rem; font-weight: 650; white-space: nowrap;
-  }
+  .lista { display: grid; gap: 0 3rem; margin: 0; }
+  @media (min-width: 700px) { .lista { grid-template-columns: 1fr 1fr; } }
+  .lista div { padding: 1.2rem 0; border-top: 1px solid var(--linia); }
+  .lista dt { font-weight: 600; margin-bottom: .2rem; }
+  .lista dd { margin: 0; color: var(--szary); font-size: .97rem; }
 
-  /* ——— Sekcja otwierająca ——— */
-  .hero { padding: clamp(2.6rem, 7vw, 5rem) 0 clamp(2.4rem, 6vw, 4rem); }
-  .hero-uklad { display: grid; gap: 2.8rem; align-items: center; }
-  @media (min-width: 820px) { .hero-uklad { grid-template-columns: 1.25fr .75fr; } }
-  .etykieta {
-    display: inline-block; margin-bottom: 1.1rem;
-    padding: .25rem .75rem; border-radius: 99px;
-    background: var(--accent-bg); color: var(--accent);
-    font-size: .84rem; font-weight: 600;
-  }
-  h1 {
-    font-size: clamp(2.2rem, 6.4vw, 3.6rem); line-height: 1.08;
-    letter-spacing: -.03em; margin: 0 0 1.2rem; font-weight: 780;
-  }
-  h1 .akcent { color: var(--accent); }
-  .hero p.opis { font-size: clamp(1.06rem, 2.4vw, 1.2rem); color: var(--ink-2); margin: 0 0 1.8rem; max-width: 36rem; }
-  .hero .drobne { margin: 1rem 0 0; font-size: .88rem; color: var(--ink-3); }
+  .zasady { list-style: none; margin: 0; padding: 0; }
+  .zasady li { padding: 1.1rem 0; border-top: 1px solid var(--linia); color: var(--szary); font-size: .98rem; }
+  .zasady li:first-child { border-top: 0; padding-top: 0; }
+  .zasady b { color: var(--tusz); font-weight: 600; }
 
-  .telefon { justify-self: center; position: relative; }
-  .telefon img {
-    width: min(290px, 72vw); height: auto; display: block;
-    border-radius: 30px; border: 1px solid var(--rule);
-    box-shadow: 0 30px 80px -30px rgba(34,197,139,.35);
-  }
+  .pytania details { border-top: 1px solid var(--linia); }
+  .pytania details:first-child { border-top: 0; }
+  .pytania summary { cursor: pointer; list-style: none; padding: 1.1rem 2rem 1.1rem 0; font-weight: 600; position: relative; }
+  .pytania details:first-child summary { padding-top: 0; }
+  .pytania summary::-webkit-details-marker { display: none; }
+  .pytania summary::after { content: "+"; position: absolute; right: 0; color: var(--szary); font-weight: 300; font-size: 1.3rem; line-height: 1.2; }
+  .pytania details[open] summary::after { content: "−"; }
+  .pytania details p { padding: 0 0 1.3rem; color: var(--szary); max-width: 42rem; }
 
-  /* ——— Liczby ——— */
-  .liczby {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
-    background: var(--rule); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden;
-  }
-  @media (min-width: 700px) { .liczby { grid-template-columns: repeat(4, 1fr); } }
-  .liczba { background: var(--raised); padding: 1.15rem 1.3rem; }
-  .liczba b { display: block; font-size: 1.7rem; letter-spacing: -.02em; line-height: 1.2; }
-  .liczba span { color: var(--ink-2); font-size: .9rem; }
+  .koniec { padding: clamp(4.5rem, 11vw, 7.5rem) 0; }
+  .koniec h2 { font-size: clamp(1.8rem, 4.5vw, 3rem); margin-bottom: 1.8rem; max-width: 40rem; }
 
-  /* ——— Sekcje ——— */
-  section { padding: clamp(3rem, 8vw, 5rem) 0; }
-  section + section { border-top: 1px solid var(--rule); }
-  .naglowek-sekcji { max-width: 40rem; margin-bottom: 2.2rem; }
-  .nadtytul { display: block; color: var(--accent); font-size: .84rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; margin-bottom: .5rem; }
-  h2 { font-size: clamp(1.65rem, 4.4vw, 2.3rem); line-height: 1.15; letter-spacing: -.025em; margin: 0 0 .7rem; }
-  .pod { color: var(--ink-2); margin: 0; font-size: 1.05rem; }
-  h3 { margin: 0 0 .35rem; font-size: 1.08rem; line-height: 1.35; letter-spacing: -.01em; }
-
-  /* Problem → rozwiązanie */
-  .problem { display: grid; gap: 1rem; }
-  @media (min-width: 760px) { .problem { grid-template-columns: repeat(3, 1fr); } }
-  .problem div { border-left: 2px solid var(--accent); padding: .1rem 0 .1rem 1.1rem; }
-  .problem p { margin: 0; color: var(--ink-2); font-size: .98rem; }
-
-  /* Kroki ze zrzutami */
-  .kroki { display: grid; gap: 1.4rem; counter-reset: krok; }
-  @media (min-width: 760px) { .kroki { grid-template-columns: repeat(3, 1fr); } }
-  .krok { background: var(--raised); border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
-  .krok .tekst { padding: 1.35rem 1.4rem 1.2rem; }
-  .krok .tekst::before {
-    counter-increment: krok; content: counter(krok);
-    display: inline-grid; place-items: center;
-    width: 1.9rem; height: 1.9rem; border-radius: 99px;
-    background: var(--accent-bg); color: var(--accent);
-    font-weight: 750; font-size: .92rem; margin-bottom: .75rem;
-  }
-  .krok p { margin: 0; color: var(--ink-2); font-size: .97rem; }
-  .krok .zrzut { margin-top: auto; padding: 0 1.4rem; height: 270px; overflow: hidden; }
-  .krok .zrzut img { display: block; width: 100%; height: auto; border-radius: 16px 16px 0 0; border: 1px solid var(--rule); border-bottom: 0; }
-
-  /* Funkcje */
-  .grupy { display: grid; gap: 2.4rem; }
-  .grupa-tytul { font-size: .9rem; color: var(--ink-3); font-weight: 650; margin: 0 0 .9rem; }
-  .funkcje { display: grid; gap: .9rem; }
-  @media (min-width: 640px) { .funkcje { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 960px) { .funkcje { grid-template-columns: repeat(3, 1fr); } }
-  .funkcja { background: var(--raised); border: 1px solid var(--rule); border-radius: 16px; padding: 1.25rem 1.35rem; }
-  .funkcja .ik { width: 2.3rem; height: 2.3rem; border-radius: 10px; background: var(--accent-bg); display: grid; place-items: center; margin-bottom: .8rem; }
-  .funkcja .ik svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .funkcja p { margin: 0; color: var(--ink-2); font-size: .96rem; }
-
-  /* Bezpieczeństwo */
-  .bezp { display: grid; gap: 2.4rem; align-items: start; }
-  @media (min-width: 860px) { .bezp { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 860px) { .bezp > .naglowek-sekcji { position: sticky; top: 6rem; } }
-  .zasady { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.15rem; }
-  .zasady li { display: grid; grid-template-columns: 1.7rem 1fr; gap: .2rem .75rem; }
-  .zasady .ptaszek { width: 1.5rem; height: 1.5rem; border-radius: 99px; background: var(--accent-bg); color: var(--accent); display: grid; place-items: center; font-size: .8rem; font-weight: 800; margin-top: .2rem; }
-  .zasady b { display: block; }
-  .zasady p { margin: 0; color: var(--ink-2); font-size: .96rem; }
-
-  /* Galeria */
-  .galeria { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-  @media (min-width: 760px) { .galeria { grid-template-columns: repeat(4, 1fr); } }
-  .galeria figure { margin: 0; }
-  .galeria img { display: block; width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--rule); }
-  .galeria figcaption { text-align: center; color: var(--ink-3); font-size: .86rem; margin-top: .6rem; }
-
-  /* O projekcie */
-  .projekt { display: grid; gap: 2rem; }
-  @media (min-width: 860px) { .projekt { grid-template-columns: 1.1fr .9fr; } }
-  .projekt p { color: var(--ink-2); margin: 0 0 1rem; }
-  .projekt p:last-child { margin-bottom: 0; }
-  .fakty { background: var(--raised); border: 1px solid var(--rule); border-radius: 18px; padding: .4rem 1.4rem; margin: 0; }
-  .fakty div { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--rule); font-size: .95rem; }
-  .fakty div:last-child { border-bottom: 0; }
-  .fakty dt { color: var(--ink-2); }
-  .fakty dd { margin: 0; text-align: right; font-weight: 600; }
-
-  /* FAQ */
-  .faq { display: grid; gap: .7rem; max-width: 46rem; }
-  .faq details { background: var(--raised); border: 1px solid var(--rule); border-radius: 14px; }
-  .faq details[open] { border-color: #33404D; }
-  .faq summary {
-    cursor: pointer; list-style: none;
-    display: flex; justify-content: space-between; align-items: center; gap: 1rem;
-    padding: 1rem 1.25rem; font-weight: 600;
-  }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; color: var(--accent); font-size: 1.35rem; font-weight: 400; line-height: 1; flex: none; }
-  .faq details[open] summary::after { content: "–"; }
-  .faq details p { margin: 0; padding: 0 1.25rem 1.1rem; color: var(--ink-2); font-size: .97rem; }
-
-  /* Pobierz */
-  .pobierz-karta {
-    background: linear-gradient(160deg, #10241C 0%, var(--raised) 60%);
-    border: 1px solid #1F3B30; border-radius: 22px;
-    padding: clamp(1.8rem, 5vw, 3rem);
-    display: grid; gap: 2rem; align-items: center;
-  }
-  @media (min-width: 820px) { .pobierz-karta { grid-template-columns: 1fr auto; } }
-  .pobierz-karta h2 { margin-bottom: .6rem; }
-  .pobierz-karta .pod { margin-bottom: 1.6rem; }
-  .qr { text-align: center; }
-  .qr a { display: block; width: 150px; height: 150px; padding: .7rem; background: #fff; border-radius: 16px; margin: 0 auto; }
-  .qr img { width: 100%; height: 100%; display: block; }
-  .qr p { margin: .6rem 0 0; font-size: .82rem; color: var(--ink-3); }
-  @media (max-width: 819px) { .qr { display: none; } }
-
-  footer { border-top: 1px solid var(--rule); padding: 2rem 0 2.6rem; font-size: .9rem; color: var(--ink-3); }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: .7rem 1.6rem; align-items: center; }
-  footer a { color: var(--ink-2); }
-  footer .spacer { flex: 1; }
+  footer { padding: 1.8rem 0 2.4rem; font-size: .9rem; color: var(--szary); border-top: 1px solid var(--linia); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--tusz); }
+  footer .odstep { flex: 1; }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="marka" href="#"><img src="img/ikona.png" alt="" width="32" height="32">Find GymBro</a>
-    <nav aria-label="Sekcje strony">
+<div class="wrap">
+  <header class="gora">
+    <a class="marka" href="#"><img src="img/ikona.png" alt="" width="30" height="30">Find GymBro</a>
+    <span class="odstep"></span>
+    <nav aria-label="Sekcje">
       <a href="#jak">Jak to działa</a>
-      <a href="#funkcje">Funkcje</a>
+      <a href="#w-aplikacji">W aplikacji</a>
       <a href="#bezpieczenstwo">Bezpieczeństwo</a>
       <a href="#pytania">Pytania</a>
     </nav>
-    <span class="spacer"></span>
-    <a class="przycisk maly" href="#pobierz">Pobierz</a>
-  </div>
-</header>
+    <a class="btn maly" href="#pobierz">Pobierz</a>
+  </header>
 
-<main>
-<div class="wrap">
+  <main>
+    <div class="otwarcie">
+      <div aria-label="Przykładowe ogłoszenie">
+        <p class="ogl-gdzie">Dziś, siłownia Action, Świętojerska 5/7</p>
+        <p class="ogl-czas">18:00–20:00</p>
+        <div class="ogl-co"><span>Plecy</span><span>Barki</span></div>
+        <p class="ogl-kto"><b>Marcin, 29.</b> Zaczynam od martwego ciągu, potem wiosłowanie. Szukam kogoś do asekuracji przy cięższych seriach.</p>
+      </div>
 
-  <section class="hero">
-    <div class="hero-uklad">
-      <div>
-        <span class="etykieta">Za darmo · bez reklam · cała Polska</span>
-        <h1>Znajdź partnera<br>na <span class="akcent">swoją siłownię</span>.</h1>
-        <p class="opis">
-          Find GymBro łączy ludzi, którzy trenują w tym samym miejscu i o tych
-          samych porach. Wystawiasz ogłoszenie, ktoś się zgłasza, ty decydujesz
-          i trenujecie razem.
-        </p>
-        <div class="sklepy">
-          <a class="sklep glowny" href="https://apps.apple.com/pl/app/find-gymbro/id6797909408">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.91 1.16 9.17.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.58-.75 2.97-.75s1.78.75 3 .72c1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.41-3.69ZM14.1 5.86c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.1 1.77-.96 2.82 1.02.08 2.07-.52 2.7-1.28Z"/></svg>
-            <span><small>Pobierz z</small><b>App Store</b></span>
-          </a>
-          <span class="sklep wkrotce" aria-label="Google Play — wkrótce">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#22C58B" d="M3.6 2.3 13.3 12l-9.7 9.7c-.3-.2-.5-.6-.5-1.1V3.4c0-.5.2-.9.5-1.1Z"/><path fill="#7CF5C9" d="m16.6 15.3-3.3-3.3 3.3-3.3 3.8 2.2c.9.5.9 1.8 0 2.3l-3.8 2.1Z"/><path fill="#9AA6B2" d="M13.3 12 3.6 21.7c.3.2.8.2 1.2 0l11.8-6.4L13.3 12Z"/><path fill="#F2F5F7" d="M13.3 12 16.6 8.7 4.8 2.3c-.4-.2-.9-.2-1.2 0L13.3 12Z"/></svg>
-            <span><small>Android</small><b>Google Play</b></span>
-            <span class="znaczek">wkrótce</span>
-          </span>
+      <div class="pod-otwarciem">
+        <div>
+          <h1>Tak wygląda ogłoszenie w Find GymBro.</h1>
+          <p>Wystawiasz swoje: siłownia, godzina, co trenujesz. Ktoś z tej samej siłowni się zgłasza, a ty decydujesz, czy idziecie razem. Za darmo i bez reklam.</p>
         </div>
-        <p class="drobne">Dla osób pełnoletnich. Wersja na Androida jest właśnie w recenzji Google.</p>
-      </div>
-      <div class="telefon">
-        <img src="img/app-lista.jpg" width="540" height="1212"
-             alt="Ekran aplikacji: ogłoszenia osób szukających partnera na trening na pobliskich siłowniach">
-      </div>
-    </div>
-  </section>
-
-  <div class="liczby" role="list">
-    <div class="liczba" role="listitem"><b>1749</b><span>siłowni w bazie</span></div>
-    <div class="liczba" role="listitem"><b>440</b><span>miast w Polsce</span></div>
-    <div class="liczba" role="listitem"><b>0 zł</b><span>bez reklam i abonamentu</span></div>
-    <div class="liczba" role="listitem"><b>18+</b><span>tylko dla dorosłych</span></div>
-  </div>
-
-  <section id="po-co">
-    <div class="naglowek-sekcji">
-      <span class="nadtytul">Po co to jest</span>
-      <h2>Z partnerem trenuje się lepiej. Tylko skąd go wziąć?</h2>
-      <p class="pod">Znajomi chodzą gdzie indziej albo o innych porach. Zaczepianie obcych przy ławce mało komu wychodzi. Find GymBro rozwiązuje dokładnie ten problem.</p>
-    </div>
-    <div class="problem">
-      <div>
-        <h3>Ta sama sala, te same godziny</h3>
-        <p>Widzisz ogłoszenia z siłowni, na które chodzisz, i z tych w pobliżu. Bez szukania ludzi z drugiego końca miasta.</p>
-      </div>
-      <div>
-        <h3>Asekuracja przy ciężkich seriach</h3>
-        <p>Wyciskanie, przysiad, martwy ciąg — z kimś obok podchodzisz do cięższych serii spokojniej i bezpieczniej.</p>
-      </div>
-      <div>
-        <h3>Motywacja, której nie da się olać</h3>
-        <p>Jak jesteś umówiony, to przychodzisz. Aplikacja liczy frekwencję, więc widać, kto dotrzymuje słowa.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="jak">
-    <div class="naglowek-sekcji">
-      <span class="nadtytul">Jak to działa</span>
-      <h2>Trzy kroki i jesteście umówieni</h2>
-      <p class="pod">Bez przeglądania profili godzinami. Zaczynasz od konkretu: gdzie, kiedy i co trenujesz.</p>
-    </div>
-    <div class="kroki">
-      <div class="krok">
-        <div class="tekst">
-          <h3>Wystawiasz ogłoszenie</h3>
-          <p>Siłownia, dzień, godziny i partie. Możesz dopisać, czego szukasz. Zajmuje kilkanaście sekund.</p>
-        </div>
-        <div class="zrzut"><img src="img/app-nowe-ogloszenie.jpg" width="540" height="1212" alt="Ekran dodawania ogłoszenia: wybór siłowni, dnia, godzin i partii" loading="lazy"></div>
-      </div>
-      <div class="krok">
-        <div class="tekst">
-          <h3>Ktoś się zgłasza</h3>
-          <p>Widzisz imię, wiek, poziom, staż i cel. Przyjmujesz albo odrzucasz, bez tłumaczenia się.</p>
-        </div>
-        <div class="zrzut"><img src="img/app-ogloszenie.jpg" width="540" height="1212" alt="Ekran ogłoszenia z profilem autora i przyciskiem Dołączam" loading="lazy"></div>
-      </div>
-      <div class="krok">
-        <div class="tekst">
-          <h3>Trenujecie razem</h3>
-          <p>Otwiera się rozmowa, a trening ląduje w kalendarzu obojga. Na miejscu potwierdzacie obecność.</p>
-        </div>
-        <div class="zrzut"><img src="img/plan-treningu.png" alt="Ekran wspólnego planu treningu z ćwiczeniami i ciężarami" loading="lazy"></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="funkcje">
-    <div class="naglowek-sekcji">
-      <span class="nadtytul">Funkcje</span>
-      <h2>Wszystko, czego potrzeba do wspólnego treningu</h2>
-      <p class="pod">Od znalezienia osoby po rozpisanie serii. Bez zbędnych dodatków.</p>
-    </div>
-
-    <div class="grupy">
-      <div>
-        <p class="grupa-tytul">Szukanie</p>
-        <div class="funkcje">
-          <div class="funkcja">
-            <div class="ik"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
-            <h3>Mapa i lista siłowni</h3>
-            <p>1749 obiektów z całej Polski. Widać, gdzie są aktywne ogłoszenia. Brakującą siłownię dodasz sam.</p>
-          </div>
-          <div class="funkcja">
-            <div class="ik"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-            <h3>Dopasowanie z wyjaśnieniem</h3>
-            <p>Przy każdym ogłoszeniu widać, dlaczego pasujecie: ta sama siłownia, wspólne partie, podobny poziom.</p>
-          </div>
-          <div class="funkcja">
-            <div class="ik"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M10 18h4"/></svg></div>
-            <h3>Filtry</h3>
-            <p>Termin, godziny, poziom, cel treningowy i promień. Widzisz tylko to, co ma dla ciebie sens.</p>
-          </div>
-          <div class="funkcja">
-            <div class="ik"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
-            <h3>Powiadomienia o ogłoszeniach</h3>
-            <p>Ktoś szuka partnera na twojej siłowni albo w promieniu 5 km? Dostaniesz powiadomienie, także w wybranych godzinach.</p>
-          </div>
-          <div class="funkcja">
-            <div class="ik"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-            <h3>Kilka siłowni naraz</h3>
-            <p>Masz kartę na kilka obiektów? Zaznacz do czterech, a ogłoszenia dopasują się do wszystkich.</p>
-          </div>
-          <div class="funkcja">
-            <div class="ik"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg></div>
-            <h3>Asekuracja na już</h3>
-            <p>Jesteś na sali i potrzebujesz kogoś do serii? Szybkie ogłoszenie zobaczą osoby w pobliżu.</p>
-          </div>
-        </div>
-      </div>
-
-      <div>
-        <p class="grupa-tytul">Umawianie i trening</p>
-        <div class="funkcje">
-          <div class="funkcja">
-            <div class="ik"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg></div>
-            <h3>Czat w aplikacji</h3>
-            <p>Szczegóły ustalacie w środku. Nie musisz nikomu podawać numeru telefonu.</p>
-          </div>
-          <div class="funkcja">
-            <div class="ik"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-            <h3>Wspólny plan treningu</h3>
-            <p>Ćwiczenia, ciężary i kto kogo asekuruje, ustalone przed wejściem na salę. Zmiany widać u obojga na żywo.</p>
-          </div>
-          <div class="funkcja">
-            <div class="ik"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></div>
-            <h3>Potwierdzanie obecności</h3>
-            <p>Na miejscu dotykasz przycisku. Sprawdzamy tylko odległość od siłowni, pozycji nigdzie nie zapisujemy.</p>
-          </div>
-          <div class="funkcja">
-            <div class="ik"><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/></svg></div>
-            <h3>Reputacja</h3>
-            <p>Frekwencja na umówionych treningach buduje reputację. Od razu widać, czy ktoś przychodzi.</p>
-          </div>
-          <div class="funkcja">
-            <div class="ik"><svg viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></svg></div>
-            <h3>Ulubieni partnerzy</h3>
-            <p>Dobrze się trenowało? Umówisz się ponownie jednym dotknięciem.</p>
-          </div>
-          <div class="funkcja">
-            <div class="ik"><svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4M12 2v13"/></svg></div>
-            <h3>Zaproszenia</h3>
-            <p>Wyślij znajomemu link do ogłoszenia albo siłowni. Otworzy się prosto w aplikacji.</p>
-          </div>
+        <div class="akcje">
+          <a class="btn" href="https://apps.apple.com/pl/app/find-gymbro/id6797909408">Pobierz z App Store</a>
+          <span class="uwaga">Android: wkrótce w Google Play</span>
         </div>
       </div>
     </div>
-  </section>
 
-  <section id="bezpieczenstwo">
-    <div class="bezp">
-      <div class="naglowek-sekcji" style="margin-bottom:0">
-        <span class="nadtytul">Bezpieczeństwo</span>
-        <h2>Umawiasz się z obcą osobą. Traktujemy to poważnie.</h2>
-        <p class="pod">Zasady wbudowane w aplikację, a nie dopisane w regulaminie drobnym drukiem. Pilnuje ich serwer, więc nie da się ich obejść.</p>
+    <section class="sekcja" id="jak">
+      <header>
+        <h2>Jak to działa</h2>
+        <p>Trzy kroki od ogłoszenia do treningu.</p>
+      </header>
+      <div class="zrzuty">
+        <figure><img src="img/app-nowe-ogloszenie.jpg" width="540" height="1212" alt="Ekran dodawania ogłoszenia" loading="lazy">
+          <figcaption>1. Wystaw ogłoszenie<span>Siłownia, dzień, godziny i partie.</span></figcaption></figure>
+        <figure><img src="img/app-ogloszenie.jpg" width="540" height="1212" alt="Ekran ogłoszenia z profilem autora" loading="lazy">
+          <figcaption>2. Wybierz osobę<span>Widzisz poziom, staż i frekwencję.</span></figcaption></figure>
+        <figure><img src="img/app-lista.jpg" width="540" height="1212" alt="Lista ogłoszeń" loading="lazy">
+          <figcaption>3. Trenujcie razem<span>Trening trafia do kalendarza obojga.</span></figcaption></figure>
       </div>
-      <ul class="zasady">
-        <li><span class="ptaszek">✓</span><div><b>Ogłoszenia tylko dla jednej płci</b>
-          <p>Możesz skierować ogłoszenie wyłącznie do kobiet albo wyłącznie do mężczyzn. Inni go nie zobaczą.</p></div></li>
-        <li><span class="ptaszek">✓</span><div><b>Blokada działa natychmiast i w obie strony</b>
-          <p>Rozmowa się zamyka, wspólne treningi zostają odwołane, a osoba znika z twoich wyników.</p></div></li>
-        <li><span class="ptaszek">✓</span><div><b>Obraźliwe treści zatrzymujemy przed publikacją</b>
-          <p>Zgłoszenia czyta człowiek. W sprawach bezpieczeństwa reagujemy niezwłocznie.</p></div></li>
-        <li><span class="ptaszek">✓</span><div><b>Profil przed decyzją</b>
-          <p>Zanim przyjmiesz zgłoszenie, widzisz zdjęcia, poziom, staż i frekwencję tej osoby.</p></div></li>
-        <li><span class="ptaszek">✓</span><div><b>Twoja pozycja zostaje u ciebie</b>
-          <p>Lokalizacja służy tylko do pokazania siłowni w pobliżu i potwierdzenia obecności. Nie zapisujemy jej.</p></div></li>
-        <li><span class="ptaszek">✓</span><div><b>Tylko dorośli</b>
-          <p>Aplikacja prowadzi do spotkań w prawdziwym świecie, więc jest od 18 lat.</p></div></li>
-      </ul>
-    </div>
-  </section>
+    </section>
 
-  <section id="zrzuty">
-    <div class="naglowek-sekcji">
-      <span class="nadtytul">Zobacz aplikację</span>
-      <h2>Prosto, ciemno, bez rozpraszaczy</h2>
-    </div>
-    <div class="galeria">
-      <figure><img src="img/app-lista.jpg" width="540" height="1212" alt="Lista ogłoszeń" loading="lazy"><figcaption>Ogłoszenia w pobliżu</figcaption></figure>
-      <figure><img src="img/app-ogloszenie.jpg" width="540" height="1212" alt="Szczegóły ogłoszenia" loading="lazy"><figcaption>Szczegóły i zgłoszenie</figcaption></figure>
-      <figure><img src="img/app-nowe-ogloszenie.jpg" width="540" height="1212" alt="Nowe ogłoszenie" loading="lazy"><figcaption>Nowe ogłoszenie</figcaption></figure>
-      <figure><img src="img/app-silownie.jpg" width="540" height="1212" alt="Siłownie w okolicy" loading="lazy"><figcaption>Siłownie w okolicy</figcaption></figure>
-    </div>
-  </section>
-
-  <section id="projekt">
-    <div class="projekt">
-      <div>
-        <span class="nadtytul">O projekcie</span>
-        <h2>Robione w Polsce, dla ludzi z siłowni</h2>
-        <p>Find GymBro powstał z prostej obserwacji: na każdej siłowni są osoby, które chętnie trenowałyby z kimś, ale nie mają jak się znaleźć. Aplikacja robi z tego jedną rzecz i robi ją porządnie.</p>
-        <p>Nie sprzedajemy danych, nie wyświetlamy reklam i nie ma płatnej wersji „premium” z lepszymi funkcjami. Baza siłowni pochodzi z OpenStreetMap i rośnie dzięki użytkownikom: nowe obiekty sprawdzamy ręcznie, zanim zobaczą je inni.</p>
-        <p>Masz pomysł albo coś nie działa? Napisz na <a href="mailto:kontakt@findgymbro.pl">kontakt@findgymbro.pl</a>. Czytamy każdą wiadomość.</p>
-      </div>
-      <dl class="fakty">
-        <div><dt>Cena</dt><dd>za darmo</dd></div>
-        <div><dt>Reklamy</dt><dd>brak</dd></div>
-        <div><dt>Platformy</dt><dd>iPhone, Android</dd></div>
-        <div><dt>Zasięg</dt><dd>cała Polska</dd></div>
-        <div><dt>Wiek</dt><dd>18+</dd></div>
-        <div><dt>Wydawca</dt><dd>Kade Tech, Kraków</dd></div>
+    <section class="sekcja" id="w-aplikacji">
+      <header>
+        <h2>W aplikacji</h2>
+        <p>Tylko to, co przydaje się do wspólnego treningu.</p>
+      </header>
+      <dl class="lista">
+        <div><dt>Siłownie w okolicy</dt><dd>1749 obiektów w 440 miastach, na mapie i na liście. Brakującą dodasz sam.</dd></div>
+        <div><dt>Powiadomienia</dt><dd>Gdy ktoś szuka partnera na twojej siłowni albo w promieniu 5 km.</dd></div>
+        <div><dt>Wspólny plan treningu</dt><dd>Ćwiczenia, ciężary i asekuracja ustalone przed wejściem na salę.</dd></div>
+        <div><dt>Czat</dt><dd>Szczegóły ustalacie w aplikacji, bez podawania numeru telefonu.</dd></div>
+        <div><dt>Frekwencja</dt><dd>Obecność potwierdza się na miejscu, więc widać, kto przychodzi.</dd></div>
+        <div><dt>Ulubieni partnerzy</dt><dd>Następny trening z tą samą osobą jednym dotknięciem.</dd></div>
       </dl>
-    </div>
-  </section>
+    </section>
 
-  <section id="pytania">
-    <div class="naglowek-sekcji">
-      <span class="nadtytul">Pytania</span>
-      <h2>Najczęstsze pytania</h2>
-    </div>
-    <div class="faq">
-      <details>
-        <summary>Ile to kosztuje?</summary>
-        <p>Nic. Aplikacja jest darmowa, nie ma reklam, abonamentu ani płatnych funkcji.</p>
-      </details>
-      <details>
-        <summary>Czy moja siłownia jest w aplikacji?</summary>
-        <p>Najpewniej tak: w bazie jest 1749 siłowni z 440 miast. Jeśli brakuje twojej, dodasz ją sam w kilkanaście sekund. Od razu możesz z niej korzystać, a inni zobaczą ją po naszym sprawdzeniu, zwykle w ciągu doby.</p>
-      </details>
-      <details>
-        <summary>Czy aplikacja śledzi moją lokalizację?</summary>
-        <p>Nie. Pozycja służy do pokazania siłowni w pobliżu i do potwierdzenia, że jesteś na miejscu umówionego treningu. Liczymy wtedy tylko odległość od obiektu i niczego nie zapisujemy.</p>
-      </details>
-      <details>
-        <summary>Co, jeśli ktoś nie przyjdzie na trening?</summary>
-        <p>Obecność potwierdza się na miejscu, a frekwencja jest widoczna w profilu. Osoby, które często nie przychodzą, widać od razu, więc łatwo ich unikać.</p>
-      </details>
-      <details>
-        <summary>Mogę trenować tylko z kobietami albo tylko z mężczyznami?</summary>
-        <p>Tak. Przy ogłoszeniu wybierasz, kto może je zobaczyć: wszyscy, tylko kobiety albo tylko mężczyźni.</p>
-      </details>
-      <details>
-        <summary>Kiedy aplikacja będzie w Google Play?</summary>
-        <p>Wersja na Androida jest w recenzji Google. Gdy tylko zostanie zatwierdzona, przycisk Google Play na tej stronie zacznie działać.</p>
-      </details>
-      <details>
-        <summary>Jak usunąć konto?</summary>
-        <p>W aplikacji: Profil → Usuń konto. Możesz też napisać na kontakt@findgymbro.pl, szczegóły są w <a href="prywatnosc.html#p7">polityce prywatności</a>.</p>
-      </details>
-    </div>
-  </section>
+    <section class="sekcja" id="bezpieczenstwo">
+      <header>
+        <h2>Bezpieczeństwo</h2>
+        <p>Umawiasz się z obcą osobą, więc zasady są wbudowane w aplikację.</p>
+      </header>
+      <ul class="zasady">
+        <li><b>Ogłoszenie tylko dla kobiet albo tylko dla mężczyzn.</b> Pozostali go nie zobaczą.</li>
+        <li><b>Blokada działa od razu i w obie strony.</b> Rozmowa się zamyka, wspólne treningi zostają odwołane.</li>
+        <li><b>Zgłoszenia czyta człowiek.</b> Obraźliwe treści zatrzymujemy, zanim trafią do innych.</li>
+        <li><b>Nie zapisujemy twojej pozycji.</b> Służy tylko do pokazania siłowni w pobliżu i potwierdzenia obecności.</li>
+        <li><b>Tylko dla osób pełnoletnich.</b></li>
+      </ul>
+    </section>
 
-  <section id="pobierz">
-    <span id="android"></span><!-- stare linki z o.html prowadzą do #android -->
-    <div class="pobierz-karta">
-      <div>
-        <h2>Następny trening zrób z kimś</h2>
-        <p class="pod">Pobierz aplikację, wybierz swoją siłownię i zobacz, kto trenuje o tej samej porze.</p>
-        <div class="sklepy">
-          <a class="sklep glowny" href="https://apps.apple.com/pl/app/find-gymbro/id6797909408">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.91 1.16 9.17.76 1.1 1.67 2.35 2.87 2.3 1.15-.05 1.58-.75 2.97-.75s1.78.75 3 .72c1.24-.02 2.02-1.12 2.78-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.41-3.69ZM14.1 5.86c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.1 1.77-.96 2.82 1.02.08 2.07-.52 2.7-1.28Z"/></svg>
-            <span><small>Pobierz z</small><b>App Store</b></span>
-          </a>
-          <span class="sklep wkrotce" aria-label="Google Play — wkrótce">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#22C58B" d="M3.6 2.3 13.3 12l-9.7 9.7c-.3-.2-.5-.6-.5-1.1V3.4c0-.5.2-.9.5-1.1Z"/><path fill="#7CF5C9" d="m16.6 15.3-3.3-3.3 3.3-3.3 3.8 2.2c.9.5.9 1.8 0 2.3l-3.8 2.1Z"/><path fill="#9AA6B2" d="M13.3 12 3.6 21.7c.3.2.8.2 1.2 0l11.8-6.4L13.3 12Z"/><path fill="#F2F5F7" d="M13.3 12 16.6 8.7 4.8 2.3c-.4-.2-.9-.2-1.2 0L13.3 12Z"/></svg>
-            <span><small>Android</small><b>Google Play</b></span>
-            <span class="znaczek">wkrótce</span>
-          </span>
-        </div>
+    <section class="sekcja" id="pytania">
+      <header><h2>Pytania</h2></header>
+      <div class="pytania">
+        <details><summary>Ile to kosztuje?</summary>
+          <p>Nic. Nie ma reklam, abonamentu ani płatnych funkcji.</p></details>
+        <details><summary>Czy moja siłownia jest w aplikacji?</summary>
+          <p>Najpewniej tak. Jeśli nie, dodasz ją sam i od razu możesz z niej korzystać. Inni zobaczą ją po naszym sprawdzeniu, zwykle w ciągu doby.</p></details>
+        <details><summary>Co, jeśli ktoś nie przyjdzie?</summary>
+          <p>Frekwencja jest widoczna w profilu, więc osoby, które często nie przychodzą, łatwo rozpoznać.</p></details>
+        <details><summary>Kiedy wersja na Androida?</summary>
+          <p>Jest w recenzji Google. Link pojawi się tutaj, gdy tylko zostanie zatwierdzona.</p></details>
+        <details><summary>Jak usunąć konto?</summary>
+          <p>W aplikacji: Profil, potem Usuń konto. Możesz też napisać na kontakt@findgymbro.pl, szczegóły są w <a href="prywatnosc.html#p7">polityce prywatności</a>.</p></details>
       </div>
-      <div class="qr">
-        <a href="https://apps.apple.com/pl/app/find-gymbro/id6797909408" aria-label="Find GymBro w App Store">
-          <img src="img/qr-appstore.svg" alt="Kod QR prowadzący do Find GymBro w App Store">
-        </a>
-        <p>Zeskanuj iPhone’em</p>
+    </section>
+
+    <div class="koniec" id="pobierz">
+      <span id="android"></span>
+      <h2>Wystaw pierwsze ogłoszenie jeszcze dziś.</h2>
+      <div class="akcje">
+        <a class="btn" href="https://apps.apple.com/pl/app/find-gymbro/id6797909408">Pobierz z App Store</a>
+        <span class="uwaga">Android: wkrótce w Google Play</span>
       </div>
     </div>
-  </section>
-
+  </main>
 </div>
-</main>
 
 <footer>
   <div class="wrap">
+    <span>Kade Tech, Kraków</span>
     <a href="mailto:kontakt@findgymbro.pl">kontakt@findgymbro.pl</a>
-    <span class="spacer"></span>
+    <span class="odstep"></span>
     <a href="prywatnosc.html">Polityka prywatności</a>
     <a href="prywatnosc.html#r11">Regulamin</a>
-    <span>Wykonanie: <a href="https://kadestudio.pl/aplikacje-mobilne/">KaDeStudio</a></span>
   </div>
 </footer>
 
