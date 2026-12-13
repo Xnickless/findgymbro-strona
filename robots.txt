@@ -1,2 +1,6 @@
 User-agent: *
-Disallow: /panel.html
+Allow: /
+
+# panel.html ma <meta name="robots" content="noindex, nofollow">.
+# Nie blokujemy go tutaj: zablokowany adres Google może zindeksować bez treści,
+# bo nie odczyta dyrektywy noindex.

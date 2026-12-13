@@ -225,7 +225,7 @@
   <header class="masthead">
     <img class="wordmark" src="img/logo.png" alt="Find GymBro" width="760" height="111">
     <h1>Polityka prywatności i regulamin</h1>
-    <p class="dateline">Obowiązuje od 1 sierpnia 2026 · wersja 1.1 (zmiany: 10 listopada 2026 — oceny po treningu; 2 grudnia 2026 — usunięcie konta bez aplikacji)</p>
+    <p class="dateline">Obowiązuje od 1 sierpnia 2026 · wersja 1.2 (zmiany: 10 listopada 2026 — oceny po treningu; 2 grudnia 2026 — usunięcie konta bez aplikacji; 13 grudnia 2026 — wyszukiwanie adresu, strona internetowa, adres UODO)</p>
   </header>
 
   <aside class="index">
@@ -314,7 +314,7 @@
       <p>Aplikacja prosi o dostęp do lokalizacji w trzech sytuacjach: żeby pokazać siłownie i ogłoszenia w Twojej okolicy, żeby potwierdzić obecność na treningu oraz żeby zapisać pozycję siłowni, której brakuje w naszej bazie.</p>
 
       <div class="note">
-        <p><strong>Przy wyszukiwaniu i potwierdzaniu obecności Twoje współrzędne nie trafiają do bazy.</strong> Przy potwierdzaniu obecności telefon wysyła pozycję do serwera, ten liczy odległość od siłowni i zapisuje wyłącznie odpowiedź „obecny" wraz z godziną. Sama pozycja przestaje istnieć w momencie zakończenia tego obliczenia.</p>
+        <p><strong>Przy wyszukiwaniu i potwierdzaniu obecności Twoje współrzędne nie są zapisywane.</strong> Przy wyszukiwaniu telefon wysyła pozycję do serwera, który na jej podstawie liczy odległości do ogłoszeń i siłowni, a po zwróceniu wyników jej nie przechowuje. Przy potwierdzaniu obecności telefon wysyła pozycję do serwera, ten liczy odległość od siłowni i zapisuje wyłącznie odpowiedź „obecny" wraz z godziną. Sama pozycja przestaje istnieć w momencie zakończenia tego obliczenia.</p>
       </div>
       <p><strong>Jeden wyjątek: dodawanie brakującej siłowni.</strong> Jeśli sam zgłosisz obiekt, którego nie mamy, zapisujemy jego pozycję — bo bez niej siłownia nie pojawi się na mapie nikomu. Do wiersza trafia też informacja, że to Ty ją dodałeś, żebyśmy mogli zweryfikować zgłoszenie. Współrzędne opisują wtedy miejsce publiczne, a nie Ciebie, ale mówimy o tym wprost, bo w chwili zapisu stoisz przy tym obiekcie.</p>
 
@@ -367,6 +367,8 @@
         <li><strong>Supabase</strong> — baza danych, konta i przechowywanie zdjęć. Serwery we Frankfurcie, w Unii Europejskiej.</li>
         <li><strong>Expo</strong> — dostarczanie powiadomień push. Otrzymuje identyfikator urządzenia i treść powiadomienia.</li>
         <li><strong>Apple</strong> i <strong>Google</strong> — logowanie oraz techniczne dostarczenie powiadomienia na telefon.</li>
+        <li><strong>OpenStreetMap Foundation</strong> (Nominatim, Wielka Brytania) — tylko gdy dodajesz brakującą siłownię i wyszukujesz jej adres: otrzymuje wpisaną ulicę i miasto oraz adres IP telefonu, żeby zwrócić pozycję obiektu. Nie wysyłamy tam nic o Twoim koncie.</li>
+        <li><strong>GitHub</strong> (GitHub Pages) — hosting strony findgymbro.pl. Jak każdy serwer WWW zapisuje w logach adres IP i przeglądarkę odwiedzających.</li>
       </ul>
       <p>Powiadomienia push przechodzą przez serwery poza Unią Europejską. Odbywa się to na podstawie standardowych klauzul umownych zatwierdzonych przez Komisję Europejską.</p>
 
@@ -375,14 +377,17 @@
     </section>
 
     <section id="p6">
-      <p>Każdy z tych dostawców przetwarza dane wyłącznie na nasze polecenie, na podstawie umowy
+      <p>Supabase i Expo przetwarzają dane wyłącznie na nasze polecenie, na podstawie umowy
         powierzenia, i zapewnia im ochronę na poziomie nie niższym niż opisany w tej polityce.
         Kopię standardowych klauzul umownych, na podstawie których dane trafiają poza Unię
         Europejską, wyślemy na życzenie —
         <a href="mailto:kontakt@findgymbro.pl">kontakt@findgymbro.pl</a>.</p>
+      <p>Apple, Google (przy logowaniu), OpenStreetMap Foundation i GitHub działają jako odrębni administratorzy, na zasadach własnych polityk prywatności. Wielka Brytania ma decyzję Komisji Europejskiej stwierdzającą odpowiedni stopień ochrony danych.</p>
+      <h3>Strona findgymbro.pl</h3>
+      <p>Strona nie używa plików cookies, analityki ani pikseli reklamowych i nie ładuje zewnętrznych czcionek. Wyjątkiem jest panel moderacji dla administratorów: po zalogowaniu zapamiętuje sesję w pamięci przeglądarki, bo bez tego logowanie nie działa.</p>
 
       <h2 class="section"><span class="num">§6</span> Gdzie leżą dane</h2>
-      <p>Baza danych, konta i zdjęcia znajdują się w centrum danych we <strong>Frankfurcie w Niemczech</strong>, na terenie Unii Europejskiej. Poza Unię wychodzą wyłącznie powiadomienia push, w zakresie opisanym w §5.</p>
+      <p>Baza danych, konta i zdjęcia znajdują się w centrum danych we <strong>Frankfurcie w Niemczech</strong>, na terenie Unii Europejskiej. Poza Unię wychodzą powiadomienia push, wyszukiwany adres przy dodawaniu siłowni (Wielka Brytania) oraz logi odwiedzin strony findgymbro.pl (serwery GitHub), w zakresie opisanym w §5.</p>
       <p>Dane o siłowniach pochodzą z <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a> i są udostępniane na licencji ODbL. Nie zawierają danych osobowych.</p>
     </section>
 
@@ -408,7 +413,7 @@
         ogłoszeń, widocznej dla innych statystyki obecności oraz moderacji. Wnosisz je pisząc na
         <a href="mailto:kontakt@findgymbro.pl">kontakt@findgymbro.pl</a>.</p>
       <p>Większość z tego zrobisz samodzielnie w aplikacji — dane poprawisz w edycji profilu, konto usuniesz jednym ekranem. W pozostałych sprawach napisz na <a href="mailto:kontakt@findgymbro.pl">kontakt@findgymbro.pl</a>.</p>
-      <p>Jeśli uznasz, że przetwarzamy dane niezgodnie z prawem, możesz złożyć skargę do <strong>Prezesa Urzędu Ochrony Danych Osobowych</strong>, ul. Stawki 2, 00-193 Warszawa.</p>
+      <p>Jeśli uznasz, że przetwarzamy dane niezgodnie z prawem, możesz złożyć skargę do <strong>Prezesa Urzędu Ochrony Danych Osobowych</strong>, ul. Stanisława Moniuszki 1A, 00-014 Warszawa.</p>
     </section>
 
     <section id="p9">
