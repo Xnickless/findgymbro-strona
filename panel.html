@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<script>if (window.top !== window.self) window.top.location = window.self.location;</script>
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0D10">
 <link rel="icon" href="favicon.png">
@@ -255,7 +256,8 @@
 </div>
 
 <script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+// Wersja przypięta (ta sama co w aplikacji): „@2” pobierałoby po cichu każdą nową wersję z cudzego serwera.
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.109.0';
 
 const ADRES_PROJEKTU = 'https://srhmakuqrvhecfpihzkn.supabase.co';
 // Klucz publiczny — ten sam, który nosi w sobie aplikacja mobilna. Sam z siebie
